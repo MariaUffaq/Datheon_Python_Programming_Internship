@@ -1,20 +1,26 @@
-📁 Project 3: Automated File Organizer & Cleanup Utility
+# 🗂️ Automated File Organizer & Cleanup Utility
 
-A Python desktop automation script that cleans up cluttered directories such as the Downloads folder. It inspects each file's extension and sorts it into a category subfolder: Documents, Images, Videos, Archives, Code or Others.
+> Tired of a Downloads folder that looks like a digital junk drawer? One command, and every file lands in the right place.
 
-Key features
+A Python automation script that scans a messy folder, reads each file's extension, and sorts it into a clean category subfolder, with logging and safe handling for every edge case.
 
-Extension-to-category mapping, with category folders created automatically
-Safe file relocation using os.scandir() and shutil.move()
-Handles naming collisions by renaming duplicates (file (1).pdf) instead of overwriting
-Exception handling for FileExistsError and PermissionError, so one bad file never stops the run
-Logging to the console and an organizer.log file
-Formatted execution summary showing files moved per category
+## 📦 Before & After
 
-Tech stack: Python 3, os, shutil, pathlib, logging
+```
+BEFORE                         AFTER
+Downloads/                     Downloads/
+├── report.pdf                 ├── Documents/   (report.pdf)
+├── photo.jpg                  ├── Images/      (photo.jpg)
+├── movie.mp4                  ├── Videos/      (movie.mp4)
+├── project.zip                ├── Archives/    (project.zip)
+├── script.py                  ├── Code/        (script.py)
+└── random.xyz                 └── Others/      (random.xyz)
+```
 
-Usage
+## ✨ Features
 
-bash
-python organizer.py                  # organizes ~/Downloads
-python organizer.py "path/to/folder" # organizes a custom folder
+- 🔍 **Smart categorization:** maps file extensions to Documents, Images, Videos, Archives, Code, or Others
+- 📁 **Auto-created folders:** category folders appear only when needed
+- 🛡️ **No overwrites:** duplicate names are renamed, e.g. `file (1).pdf`, instead of replacing existing files
+- ⚠️ **Crash-proof:** handles `FileExistsError` and `PermissionError`, so one bad file never stops the run
+- 📝 **Dual logging:** every action is printed to
